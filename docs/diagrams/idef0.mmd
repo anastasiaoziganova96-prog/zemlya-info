@@ -1,150 +1,140 @@
-## Файл 1: diagrams/idef0.mmd
+Файл 1: diagrams/idef0.mmd
 
-'''mermaid
 flowchart LR
-    I1["Сведения об участках"] --> A0["A-0: Управление информацией о сельскохозяйственных землях"]
-    I2["Данные пользователей"] --> A0
-    I3["Параметры поиска"] --> A0
-    C1["Правила публикации"] --> A0
-    C2["Права доступа"] --> A0
-    C3["Требования к полям"] --> A0
-    M1["Пользователи"] --> A0
-    M2["Django / DRF"] --> A0
-    M3["React"] --> A0
-    M4["База данных"] --> A0
-    A0 --> O1["Каталог участков"]
-    A0 --> O2["Опубликованные объявления"]
-    A0 --> O3["Результаты оценки"]
-    A0 --> O4["Заявки"]
-'''
+I1["Сведения об участках"] --> A0["A-0: Управление информацией о сельскохозяйственных землях"]
+I2["Данные пользователей"] --> A0
+I3["Параметры поиска"] --> A0
+C1["Правила публикации"] --> A0
+C2["Права доступа"] --> A0
+C3["Требования к полям"] --> A0
+M1["Пользователи"] --> A0
+M2["Django / DRF"] --> A0
+M3["React"] --> A0
+M4["База данных"] --> A0
+A0 --> O1["Каталог участков"]
+A0 --> O2["Опубликованные объявления"]
+A0 --> O3["Результаты оценки"]
+A0 --> O4["Заявки"]
 
-## Файл 2: diagrams/dfd.mmd
+Файл 2: diagrams/dfd.mmd 
 
-'''mermaid
 flowchart LR
-    U1["Собственник"] -->|"профиль пользователя"| P0["Земля.Инфо"]
-    U1 -->|"сведения об участке"| P0
-    U2["Фермер"] -->|"параметры поиска"| P0
-    U2 -->|"заявка"| P0
-    U3["Администратор"] -->|"данные справочников"| P0
-    P0 -->|"список участков"| U2
-    P0 -->|"новости"| U2
-    P0 -->|"расчёт стоимости"| U2
-    P0 -->|"статус заявки"| U2
-    P0 -->|"результат публикации"| U1
-'''
+U1["Собственник"] -->|"профиль пользователя"| P0["Земля.Инфо"]
+U1 -->|"сведения об участке"| P0
+U2["Фермер"] -->|"параметры поиска"| P0
+U2 -->|"заявка"| P0
+U3["Администратор"] -->|"данные справочников"| P0
+P0 -->|"список участков"| U2
+P0 -->|"новости"| U2
+P0 -->|"расчёт стоимости"| U2
+P0 -->|"статус заявки"| U2
+P0 -->|"результат публикации"| U1
 
-## Файл 3: diagrams/bpmn.mmd
+Файл 3: diagrams/bpmn.mmd 
 
-'''mermaid
 flowchart TD
-    A([Старт]) --> B[Собственник заполняет объявление]
-    B --> C[Backend проверяет авторизацию]
-    C --> D{Пользователь авторизован?}
-    D -- Нет --> E[Показать сообщение об ошибке]
-    E --> Z([Завершение])
-    D -- Да --> F[Проверить поля объявления]
-    F --> G{Данные корректны?}
-    G -- Нет --> H[Вернуть ошибки валидации]
-    H --> B
-    G -- Да --> I[Сохранить участок в базе данных]
-    I --> J[Вернуть карточку участка]
-    J --> Z
-'''
+A([Старт]) --> B[Собственник заполняет объявление]
+B --> C[Backend проверяет авторизацию]
+C --> D{Пользователь авторизован?}
+D -- Нет --> E[Показать сообщение об ошибке]
+E --> Z([Завершение])
+D -- Да --> F[Проверить поля объявления]
+F --> G{Данные корректны?}
+G -- Нет --> H[Вернуть ошибки валидации]
+H --> B
+G -- Да --> I[Сохранить участок в базе данных]
+I --> J[Вернуть карточку участка]
+J --> Z
 
-## Файл 4: diagrams/mind-map.mmd
+Файл 4: diagrams/mind-map.mmd
 
-'''mermaid
 mindmap
-  root((Земля.Инфо))
-    Функции
-      Поиск и фильтры
-      Калькулятор
-      Объявления
-      Каталог земель
-      Новости и нацпроекты
-      Заявки на номер
-    Сущности и данные
-      News
-      RegistrationRequest
-      User
-      LandPlot
-      Farm
-    Пользователи и роли
-      Администратор
-      Чиновник
-      Собственник
-      Фермер
-    Бизнес-процессы
-      Запрос номера
-      Публикация объявления
-      Поиск участка
-    Внешние системы
-      ФНС - перспектива
-      ЕГРН - перспектива
-      Госуслуги - перспектива
-      Геоданные - перспектива
-    Риски и ограничения
-      Персональные данные
-      Юридическая значимость
-      Качество геоданных
-      Достоверность сведений
-'''
+root((Земля.Инфо))
+Функции
+Поиск и фильтры
+Калькулятор
+Объявления
+Каталог земель
+Новости и нацпроекты
+Заявки на номер
+Сущности и данные
+News
+RegistrationRequest
+User
+LandPlot
+Farm
+Пользователи и роли
+Администратор
+Чиновник
+Собственник
+Фермер
+Бизнес-процессы
+Запрос номера
+Публикация объявления
+Поиск участка
+Внешние системы
+ФНС - перспектива
+ЕГРН - перспектива
+Госуслуги - перспектива
+Геоданные - перспектива
+Риски и ограничения
+Персональные данные
+Юридическая значимость
+Качество геоданных
+Достоверность сведений
 
-## Файл 5: diagrams/er.mmd
+Файл 5: diagrams/er.mmd 
 
-'''mermaid
 erDiagram
-    User {
-        int id PK
-        string username
-        string password
-        string full_name
-        string phone
-        string region
-        string role
-    }
-    LandPlot {
-        int id PK
-        int owner_id FK
-        string title
-        string region
-        decimal area_ha
-        decimal price
-        string soil_quality
-        string previous_crops
-        decimal yield_t_ha
-        string status
-    }
-    Farm {
-        int id PK
-        int owner_id FK
-        string title
-        string region
-        decimal area_ha
-        decimal price
-        int buildings_count
-        int workers_capacity
-        int livestock_capacity
-        string equipment
-    }
-    News {
-        int id PK
-        string title
-        text body
-        boolean is_project
-        datetime published_at
-    }
-    RegistrationRequest {
-        int id PK
-        int user_id FK
-        int land_id FK
-        string requested_number
-        string status
-        datetime created_at
-    }
-    User ||--o{ LandPlot : "владеет"
-    User ||--o{ Farm : "размещает"
-    User ||--o{ RegistrationRequest : "создаёт"
-    LandPlot ||--o{ RegistrationRequest : "история заявок"
-'''
+User {
+int id PK
+string username
+string password
+string full_name
+string phone
+string region
+string role
+}
+LandPlot {
+int id PK
+int owner_id FK
+string title
+string region
+decimal area_ha
+decimal price
+string soil_quality
+string previous_crops
+decimal yield_t_ha
+string status
+}
+Farm {
+int id PK
+int owner_id FK
+string title
+string region
+decimal area_ha
+decimal price
+int buildings_count
+int workers_capacity
+int livestock_capacity
+string equipment
+}
+News {
+int id PK
+string title
+text body
+boolean is_project
+datetime published_at
+}
+RegistrationRequest {
+int id PK
+int user_id FK
+int land_id FK
+string requested_number
+string status
+datetime created_at
+}
+User ||--o{ LandPlot : "владеет"
+User ||--o{ Farm : "размещает"
+User ||--o{ RegistrationRequest : "создаёт"
+LandPlot ||--o{ RegistrationRequest : "история заявок"
