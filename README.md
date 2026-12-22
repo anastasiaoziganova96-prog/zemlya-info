@@ -101,3 +101,6 @@ docs/          проектная документация и модели пр�
 Группа: ДЭ-24-24
 Репозиторий: https://github.com/anastasiaoziganova96-prog/zemlya-info
 Дата актуализации: 2026-12-22
+
+<!-- review 2026-12-22 -->
+docs: update author date
