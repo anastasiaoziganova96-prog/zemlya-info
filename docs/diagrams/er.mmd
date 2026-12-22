@@ -1,0 +1,53 @@
+erDiagram
+    User {
+        int id PK
+        string username
+        string password
+        string full_name
+        string phone
+        string region
+        string role
+    }
+    LandPlot {
+        int id PK
+        int owner_id FK
+        string title
+        string region
+        decimal area_ha
+        decimal price
+        string soil_quality
+        string previous_crops
+        decimal yield_t_ha
+        string status
+    }
+    Farm {
+        int id PK
+        int owner_id FK
+        string title
+        string region
+        decimal area_ha
+        decimal price
+        int buildings_count
+        int workers_capacity
+        int livestock_capacity
+        string equipment
+    }
+    News {
+        int id PK
+        string title
+        text body
+        boolean is_project
+        datetime published_at
+    }
+    RegistrationRequest {
+        int id PK
+        int user_id FK
+        int land_id FK
+        string requested_number
+        string status
+        datetime created_at
+    }
+    User ||--o{ LandPlot : "владеет"
+    User ||--o{ Farm : "размещает"
+    User ||--o{ RegistrationRequest : "создаёт"
+    LandPlot ||--o{ RegistrationRequest : "история заявок"
