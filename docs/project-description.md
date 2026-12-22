@@ -80,3 +80,6 @@ LandPlot, Application, News, User (расширенная ролью).
 2. Нажимает «Подать заявку».
 3. Система создаёт заявку со статусом pending.
 4. Должностное лицо видит заявку и меняет статус.
+
+<!-- review 2026-12-22 -->
+docs: refine project description
